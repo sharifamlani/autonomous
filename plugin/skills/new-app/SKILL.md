@@ -21,8 +21,8 @@ The idea: $ARGUMENTS
    into a shell command.
 
 3. **Start the team in the background.** One Bash call with `run_in_background: true` and
-   `timeout: 8100000` (135 minutes: the team's 120-minute cap plus a margin; a background command's default
-   limit is 10 minutes, which would stop the team early):
+   `timeout: 10800000` (ten million eight hundred thousand milliseconds = three hours; check the zeros: a
+   background command's default limit is 10 minutes, and a shorter timeout stops the team partway):
 
    ```
    python "${CLAUDE_SKILL_DIR}/scripts/team.py" app autonomous-idea.md
