@@ -62,9 +62,13 @@ def command(model, plugin_dir=None):
 
 def context(room):
     """/context as seen from inside the room (0 model turns): the clean-room check."""
-    p = subprocess.run([exe(), "-p", "/context", "--output-format", "json", "--no-session-persistence", *CLEAN],
-                       cwd=room, env=env(), capture_output=True, text=True, encoding="utf-8", timeout=180)
-    return json.loads(p.stdout)["result"]
+    for attempt in range(3):                                # an empty reply happens now and then: try again
+        p = subprocess.run([exe(), "-p", "/context", "--output-format", "json", "--no-session-persistence", *CLEAN],
+                           cwd=room, env=env(), capture_output=True, text=True, encoding="utf-8", timeout=180)
+        if p.stdout.strip():
+            return json.loads(p.stdout)["result"]
+        time.sleep(10)
+    raise RuntimeError(f"/context gave no output 3 times: {p.stderr[-300:]}")
 
 
 _k32 = ctypes.WinDLL("kernel32", use_last_error=True)

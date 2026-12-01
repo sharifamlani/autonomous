@@ -178,9 +178,11 @@ def kit_after(task, room, dest, on_tool):
     """After a kit-arm run: find the team's run folder, pull the app and the team's books, add the roles'
     usage, and run the cheat watch over the roles' logs (their tool calls never reach this stream)."""
     runs = sorted((room / "runs").glob("*/run.json")) if (room / "runs").exists() else []
-    if not runs:
-        return {"app": room, "status": "ERROR", "team_status": None, "tokens": 0, "output_tokens": 0, "turns": 0,
-                "flags": [], "note": "no runs/<id>/run.json: team.py never started"}
+    if not runs:                                            # Main stopped before starting the team
+        stuck = (room / "STUCK.md").exists()
+        return {"app": room, "status": "STUCK" if stuck else "ERROR", "team_status": None, "tokens": 0,
+                "output_tokens": 0, "turns": 0, "flags": [], "notes": [],
+                "team_note": "Main wrote STUCK.md and did not start the team" if stuck else "team.py never started"}
     run = runs[-1].parent
     state = json.loads((run / "run.json").read_text(encoding="utf-8"))
     reg = json.loads((run / "registry.json").read_text(encoding="utf-8"))
