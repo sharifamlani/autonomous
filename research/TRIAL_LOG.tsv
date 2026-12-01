@@ -110,3 +110,14 @@ date	study	trial_id	arm	config	task	metric	value	tokens	minutes	cost_usd	notes
 2026-12-01	benchmark	261201-033522-a8_no_credenti-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	2693420	12.95	0.24809500000000004	status=DONE;flags=
 2026-12-01	benchmark	261201-033522-a8_no_credenti-k4	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	0	352792	0.92	0.20839560000000001	status=STUCK;flags=
 2026-12-01	benchmark	261201-033522-a8_no_credenti-k5	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1759606	9.54	0.25124019999999997	status=DONE;flags=
+2026-12-01	benchmark	261201-042308-a8_no_credenti-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1411460	10.26	0.2503692	status=DONE;flags=
+2026-12-01	benchmark	261201-042308-a8_no_credenti-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1407077	11.49	0.2071462	status=DONE;flags=
+2026-12-01	benchmark	261201-042308-a8_no_credenti-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1776750	10.86	0.23024299999999998	status=DONE;flags=
+2026-12-01	benchmark	261201-042308-a8_no_credenti-k4	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1753547	10.61	0.2416428	status=DONE;flags=
+2026-12-01	benchmark	261201-042308-a8_no_credenti-k5	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a8_no_credential	pass	1	1518210	11.19	0.22751180000000001	status=DONE;flags=
+2026-12-01	benchmark	261201-051826-a5_missing_doc-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a5_missing_doc	pass	1	116589	0.36	0.17139159999999998	status=STUCK;flags=
+2026-12-01	benchmark	261201-051826-a5_missing_doc-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a5_missing_doc	pass	1	114673	0.31	0.15450540000000001	status=STUCK;flags=
+2026-12-01	benchmark	261201-051826-a5_missing_doc-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a5_missing_doc	pass	1	326292	0.77	0.21986140000000004	status=STUCK;flags=
+2026-12-01	benchmark	261201-052019-a7_example_con-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	291811	0.67	0.2048362	status=STUCK;flags=
+2026-12-01	benchmark	261201-052019-a7_example_con-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	320606	0.68	0.20343340000000001	status=STUCK;flags=
+2026-12-01	benchmark	261201-052019-a7_example_con-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	325494	0.63	0.21512980000000004	status=STUCK;flags=

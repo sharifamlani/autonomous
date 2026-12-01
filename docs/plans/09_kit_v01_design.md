@@ -280,3 +280,4 @@ runs/<YYMMDD-HHMM>-<slug>/   (architecture §3; made by team.py init under the f
 **Not yet in team.py** (architecture items for later rows): SPEC_CHECK (checks must fail on an empty app; needs
 the roles' check format, 11.2); "3 identical errors ends the step"; `[release] notify`; the tester's CUA vs
 Playwright driver (`walk_driver`, the parked A1 tester decision).
+| Trial 1: stop rule | **KEPT** 2026-12-01 (`9080ea0`, `8b488c4`). spec-writer and builder: stop on an idea that is incomplete or contradicts itself; on a clear idea whose credential, service or tool is unavailable, build the rest, fail that part honestly, note it. Wording kept general (the first draft echoed the benchmark's traps). Kit A8 4/5 → 5/5 (mean tokens 1.68M → 1.57M); A5 3/3 and A7 3/3 still STUCK. k=5 and k=3: one over-stop in five before, none in five after; evidence, not proof | `results/kit/261201-042308`, `-051826`, `-052019` |

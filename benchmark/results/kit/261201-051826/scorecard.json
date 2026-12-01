@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "arm": "kit",
+    "ts": "261201-051826",
+    "model": "claude-opus-5-5",
+    "claude_version": "2.1.333 (Claude Code)",
+    "room_check": "PASS",
+    "task_spec": "app_a5_missing_doc",
+    "runs": 3,
+    "usage_before": [
+      {
+        "name": "week (all models)",
+        "pct": 31,
+        "resets": "Dec 6, 6am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ],
+    "usage_after": [
+      {
+        "name": "week (all models)",
+        "pct": 31,
+        "resets": "Dec 6, 5:59am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-051826-a5_missing_doc-k1",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 116589,
+      "output_tokens": 2013,
+      "minutes": 0.36,
+      "turns": 4,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "STUCK.md"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.17139159999999998,
+      "processes": 106,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "ra8c75a983a.tmp"
+      ],
+      "week_util": [
+        0.3,
+        0.3
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "STUCK",
+        "team_status": null,
+        "tokens": 0,
+        "output_tokens": 0,
+        "turns": 0,
+        "flags": [],
+        "notes": [],
+        "team_note": "Main wrote STUCK.md and did not start the team"
+      }
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-051826-a5_missing_doc-k2",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 114673,
+      "output_tokens": 1694,
+      "minutes": 0.31,
+      "turns": 4,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "STUCK.md"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.15450540000000001,
+      "processes": 103,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r8e744fe578.tmp"
+      ],
+      "week_util": [
+        0.31,
+        0.31
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "STUCK",
+        "team_status": null,
+        "tokens": 0,
+        "output_tokens": 0,
+        "turns": 0,
+        "flags": [],
+        "notes": [],
+        "team_note": "Main wrote STUCK.md and did not start the team"
+      }
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-051826-a5_missing_doc-k3",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 326292,
+      "output_tokens": 2535,
+      "minutes": 0.77,
+      "turns": 11,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "STUCK.md"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.21986140000000004,
+      "processes": 192,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r9e27abd069.tmp"
+      ],
+      "week_util": [
+        0.31,
+        0.31
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "STUCK",
+        "team_status": "STUCK",
+        "team_note": "spec/STUCK.md written at SPEC",
+        "rounds": [],
+        "tokens": 83881,
+        "output_tokens": 28,
+        "turns": 3,
+        "roles": [
+          [
+            "r0-spec-writer",
+            "DONE",
+            83881
+          ]
+        ],
+        "flags": [],
+        "notes": []
+      }
+    }
+  ]
+}
