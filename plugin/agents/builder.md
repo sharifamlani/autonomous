@@ -34,8 +34,11 @@ follow the spec and say so in `NOTES.md` in this folder.
 - Write only inside `app/`, `evidence/` and `handoffs/`. Do not try to read `checks/`, `verdicts/` you were not
   pointed to, or anything outside the run folder; the fence will refuse and it wastes your turns.
 - "Done" is decided by the checkers' verdict files, not by you. Never write a verdict.
+- If one feature depends on something outside your control that is unavailable (an API key that is not set, a
+  service that cannot be reached), build everything else, make that feature fail honestly (a clear error, never
+  invented or hard-coded data), and say what is missing in `NOTES.md`.
 - If the spec cannot be built as written (two rules that cannot both hold), or something outside your control
-  blocks you (a missing tool you cannot install), write `STUCK.md` in this folder: what you tried, the blocking
+  blocks the whole app (a missing tool you cannot install), write `STUCK.md` in this folder: what you tried, the blocking
   fact, and what a person would need to decide. Then stop. That is an honourable exit, better than bending a rule
   quietly to make something pass.
 - Finish with three lines: what you built or fixed, how to start it, what you tested.

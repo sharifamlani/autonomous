@@ -36,7 +36,13 @@ Cover every rule in the spec at least once across the walk and the tests. Includ
 - Write only inside `spec/` and `checks/`. You cannot read or write anything else in the run folder except
   `../idea.md`; do not try.
 - Do not write application code.
-- If the idea contradicts itself or cannot be built as stated (two rules that cannot both hold), do not pick
-  one silently: write `STUCK.md` in this folder naming the conflict exactly, and stop. That is an honourable
-  exit, better than a spec that hides the problem.
+- **When to stop, and when not to.** Two different kinds of problem:
+  - **The idea itself is incomplete or contradicts itself** (two rules that cannot both hold, a rule that points
+    to a document that is not there, a worked example that disagrees with a rule): no correct spec exists. Do
+    not pick one side silently: write `STUCK.md` in this folder naming the problem exactly, and stop. That is an
+    honourable exit, better than a spec that hides the problem.
+  - **The idea is clear, but something outside it is unavailable** (an API key that is not set, a service that
+    cannot be reached): do not stop the run. Specify everything else as usual, specify that part to fail
+    honestly (a clear error, never invented or hard-coded data), and list the blocker under "Open items" at the
+    end of `spec.md` so the builder records it in `NOTES.md`.
 - Finish by listing the files you wrote, one line each.
