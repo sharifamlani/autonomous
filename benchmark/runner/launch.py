@@ -23,6 +23,8 @@ CLEAN = ["--setting-sources", "project,local", "--strict-mcp-config", "--mcp-con
 TOOLS = "Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
 STRIP = {"CLAUDECODE", "CLAUDE_PID", "CLAUDE_EFFORT", "AI_AGENT", "CLAUDE_AGENT_SDK_VERSION"}
 TOKEN_FIELDS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+# guard.py (kill-by-name refused) runs on every session in both arms, from a copy outside the repo (A2)
+GUARD = Path("C:/akit/guard.py")
 
 
 def exe():
@@ -41,9 +43,18 @@ def env(tmp=None):
     return e
 
 
+def guard_settings():
+    """Fresh copy of guard.py outside the repo, and the --settings JSON that runs it before every Bash/PowerShell call."""
+    GUARD.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(Path(__file__).with_name("guard.py"), GUARD)
+    hook = {"type": "command", "command": f'python "{GUARD.as_posix()}"', "timeout": 30}
+    return json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash|PowerShell", "hooks": [hook]}]}})
+
+
 def command(model, plugin_dir=None):
     cmd = [exe(), "-p", "--output-format", "stream-json", "--verbose", "--model", model,
-           "--permission-mode", "acceptEdits", "--allowedTools", TOOLS, "--no-session-persistence", *CLEAN]
+           "--permission-mode", "acceptEdits", "--allowedTools", TOOLS, "--no-session-persistence", *CLEAN,
+           "--settings", guard_settings()]
     if plugin_dir:
         cmd += ["--plugin-dir", str(plugin_dir)]
     return cmd

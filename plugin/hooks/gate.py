@@ -36,6 +36,17 @@ FENCES = {
     "analyst": {"hidden": {"checks", "sealed"}, "write": {"study"}},
     "replicator": {"hidden": {"checks", "sealed"}, "write": {"verdicts", "replica"}},
 }
+# kills by name or kill everything (copied from benchmark/runner/guard.py): they reach programs outside the run.
+# A role in the first benchmark batch ran `taskkill /F /IM python.exe` and killed another session's work (2026-11-27)
+KILL_BY_NAME = re.compile(
+    r"\btaskkill\b[^|;&\n]*\s(//?|-)(im|fi)\b"              # taskkill /IM name, taskkill /FI "IMAGENAME eq ..."
+    r"|\bpkill\b|\bkillall\b"                             # by name (Git Bash, WSL)
+    r"|\bstop-process\b[^|;&\n]*-(name|processname)\b"    # Stop-Process -Name
+    r"|\bget-process\b[^|;\n]*\|\s*stop-process\b"        # Get-Process <name> | Stop-Process
+    r"|\b(spps|kill)\b\s+-name\b"                         # PowerShell aliases with -Name
+    r"|\bwmic\b[^|;&\n]*\bprocess\b[^|;&\n]*\b(delete|terminate)\b"
+    r"|\bkill\b\s+(-\w+\s+)*(-1|0)(\s|$)",                # kill -1 / kill 0: everything the user owns / the group
+    re.I)
 RECORDS = "team-records"                                        # gate.log + session logs: no role reads them
 READ_TOOLS = {"Read": "file_path", "NotebookRead": "notebook_path"}
 SEARCH_TOOLS = {"Grep", "Glob"}
@@ -162,6 +173,9 @@ class Gate:
         if tool in WRITE_TOOLS:
             t = inp.get(WRITE_TOOLS[tool], "")
             return self.hidden_hit(t) or self.write_miss(t), t
+        if tool in ("Bash", "PowerShell") and KILL_BY_NAME.search(inp.get("command", "") or ""):
+            return ("kills processes by name or kills everything, reaching programs outside this run; stop only what "
+                    "you started, by PID (save $! when you start it)"), inp.get("command", "")[:200]
         if tool == "Bash":
             c = inp.get("command", "")
             return self.bash_check(c), c[:200]
@@ -374,6 +388,10 @@ def selftest():
         ("qa", app, pre, ("Grep", {"pattern": "secret", "path": "../team-records"}), "deny"),
         ("tester", run, pre, ("Read", {"file_path": "team-records/gate.log"}), "deny"),
         ("tester", run, pre, ("Read", {"file_path": "checks/walk.yaml"}), None),
+        ("builder", app, pre, bash("taskkill //F //IM python.exe"), "deny"),
+        ("tester", run, pre, ("PowerShell", {"command": "Stop-Process -Name node -Force"}), "deny"),
+        ("qa", app, pre, bash("pkill -f server.py"), "deny"),
+        ("builder", app, pre, bash("python server.py & echo $! > ../evidence/pid; kill $(cat ../evidence/pid)"), None),
         # friction found in the first kit run (2026-11-23), and the holes their fixes must not open
         ("builder", app, pre, bash("mkdir -p ../evidence/r1 && cat > ../evidence/r1/t.py <<'EOF'\nprint(1 > 0)\nEOF"), None),
         ("builder", app, pre, bash("python - <<'EOF'\nprint(open('../checks/walk.yaml').read())\nEOF"), "deny"),
