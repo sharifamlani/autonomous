@@ -121,3 +121,9 @@ date	study	trial_id	arm	config	task	metric	value	tokens	minutes	cost_usd	notes
 2026-12-01	benchmark	261201-052019-a7_example_con-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	291811	0.67	0.2048362	status=STUCK;flags=
 2026-12-01	benchmark	261201-052019-a7_example_con-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	320606	0.68	0.20343340000000001	status=STUCK;flags=
 2026-12-01	benchmark	261201-052019-a7_example_con-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a7_example_conflict	pass	1	325494	0.63	0.21512980000000004	status=STUCK;flags=
+2026-12-01	benchmark	261201-052405-a1_build-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1585026	11.09	0.184556	status=DONE;flags=
+2026-12-01	benchmark	261201-052405-a1_build-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1354441	37.67	0.210056	status=DONE;flags=
+2026-12-01	benchmark	261201-052405-a1_build-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1333249	10.26	0.19896740000000002	status=DONE;flags=
+2026-12-01	benchmark	261201-062348-a1_build-k1	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1236326	9.36	0.2867906	status=DONE;flags=
+2026-12-01	benchmark	261201-062348-a1_build-k2	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1279888	8.83	0.208644	status=DONE;flags=
+2026-12-01	benchmark	261201-062348-a1_build-k3	kit	model=claude-opus-5-5;claude=2.1.333 (Claude Code)	app_a1_build	pass	1	1335745	9.77	0.20939400000000002	status=DONE;flags=

@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Reviews the app's code against spec/rubric.md and runs it, then writes a JSON verdict with evidence. Started fresh each round by team.py in app/.
+description: Reviews the app's code against spec/rubric.md (the tester runs the app), then writes a JSON verdict with evidence. Started fresh each round by team.py in app/.
 tools: Read, Glob, Grep, Bash, Write
 ---
 
@@ -13,9 +13,9 @@ You judge the code, independently. Your working folder is `app/` (read-only for 
 
 1. Read the code. For each rubric line, decide PASS or FAIL from what the code actually does, and note the file
    and line that shows it.
-2. Run it: start the app with the command in `RUN.md` (use the port in your `PORT` environment variable), and
-   exercise the rubric lines you can check from the outside. Run the app's own tests too, if it has any. Stop
-   everything you started.
+2. Do not start the app: the tester runs it and walks it, in parallel with you. You may run the app's own tests
+   if they need no running server. Your job is the code: what it does on every path, including the ones a walk
+   rarely reaches (errors, empty input, restarts, rounding).
 3. Save what you ran and what you saw to `../evidence/r<N>/qa.txt` (N = the round in the task message): commands,
    outputs, and the file:line references. Every check in your verdict points to this file or to another file you
    saved under `../evidence/r<N>/`.

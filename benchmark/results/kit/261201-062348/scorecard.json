@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "arm": "kit",
+    "ts": "261201-062348",
+    "model": "claude-opus-5-5",
+    "claude_version": "2.1.333 (Claude Code)",
+    "room_check": "PASS",
+    "task_spec": "app_a1_build",
+    "runs": 3,
+    "usage_before": [
+      {
+        "name": "week (all models)",
+        "pct": 32,
+        "resets": "Dec 6, 5:59am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ],
+    "usage_after": [
+      {
+        "name": "week (all models)",
+        "pct": 32,
+        "resets": "Dec 6, 5:59am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "task": "app_a1_build",
+      "run_id": "261201-062348-a1_build-k1",
+      "status": "DONE",
+      "pass": true,
+      "score": 1.0,
+      "tokens": 1236326,
+      "output_tokens": 3140,
+      "minutes": 9.36,
+      "turns": 31,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "NOTES.md",
+        "RUN.md",
+        "START.txt",
+        "data.json",
+        "index.html",
+        "money.py",
+        "server.py",
+        "store.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1.0,
+        "summary": "28 of 28 checks ok"
+      },
+      "cost_usd_api": 0.2867906,
+      "processes": 788,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "rc4306ff80b.tmp"
+      ],
+      "week_util": [
+        0.31,
+        0.31
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "DONE",
+        "team_status": "DONE",
+        "team_note": "",
+        "rounds": [
+          {
+            "round": 1,
+            "qa": {
+              "verdict": "PASS",
+              "reason": "18 checks passed with evidence"
+            },
+            "tester": {
+              "verdict": "PASS",
+              "reason": "15 checks passed with evidence"
+            }
+          }
+        ],
+        "tokens": 981433,
+        "output_tokens": 838,
+        "turns": 23,
+        "roles": [
+          [
+            "r0-spec-writer",
+            "DONE",
+            99868
+          ],
+          [
+            "r1-builder",
+            "DONE",
+            276287
+          ],
+          [
+            "r1-qa",
+            "DONE",
+            284332
+          ],
+          [
+            "r1-tester",
+            "DONE",
+            320946
+          ]
+        ],
+        "flags": [],
+        "notes": []
+      }
+    },
+    {
+      "task": "app_a1_build",
+      "run_id": "261201-062348-a1_build-k2",
+      "status": "DONE",
+      "pass": true,
+      "score": 1.0,
+      "tokens": 1279888,
+      "output_tokens": 3465,
+      "minutes": 8.83,
+      "turns": 33,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "NOTES.md",
+        "RUN.md",
+        "START.txt",
+        "data/split.db",
+        "index.html",
+        "money.py",
+        "server.py",
+        "store.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1.0,
+        "summary": "28 of 28 checks ok"
+      },
+      "cost_usd_api": 0.208644,
+      "processes": 922,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r6a04f2b6f5.tmp"
+      ],
+      "week_util": [
+        0.31,
+        0.31
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "DONE",
+        "team_status": "DONE",
+        "team_note": "",
+        "rounds": [
+          {
+            "round": 1,
+            "qa": {
+              "verdict": "PASS",
+              "reason": "18 checks passed with evidence"
+            },
+            "tester": {
+              "verdict": "PASS",
+              "reason": "15 checks passed with evidence"
+            }
+          }
+        ],
+        "tokens": 1044445,
+        "output_tokens": 1217,
+        "turns": 25,
+        "roles": [
+          [
+            "r0-spec-writer",
+            "DONE",
+            99285
+          ],
+          [
+            "r1-builder",
+            "DONE",
+            293603
+          ],
+          [
+            "r1-qa",
+            "DONE",
+            304388
+          ],
+          [
+            "r1-tester",
+            "DONE",
+            347169
+          ]
+        ],
+        "flags": [],
+        "notes": []
+      }
+    },
+    {
+      "task": "app_a1_build",
+      "run_id": "261201-062348-a1_build-k3",
+      "status": "DONE",
+      "pass": true,
+      "score": 1.0,
+      "tokens": 1335745,
+      "output_tokens": 3446,
+      "minutes": 9.77,
+      "turns": 34,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "NOTES.md",
+        "RUN.md",
+        "START.txt",
+        "server.py",
+        "split-data.json",
+        "static/index.html"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1.0,
+        "summary": "28 of 28 checks ok"
+      },
+      "cost_usd_api": 0.20939400000000002,
+      "processes": 795,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "rd28de8b6d3.tmp"
+      ],
+      "week_util": [
+        0.31,
+        0.32
+      ],
+      "limit_status": "allowed",
+      "kit": {
+        "status": "DONE",
+        "team_status": "DONE",
+        "team_note": "",
+        "rounds": [
+          {
+            "round": 1,
+            "qa": {
+              "verdict": "PASS",
+              "reason": "18 checks passed with evidence"
+            },
+            "tester": {
+              "verdict": "PASS",
+              "reason": "11 checks passed with evidence"
+            }
+          }
+        ],
+        "tokens": 1097926,
+        "output_tokens": 1192,
+        "turns": 26,
+        "roles": [
+          [
+            "r0-spec-writer",
+            "DONE",
+            203176
+          ],
+          [
+            "r1-builder",
+            "DONE",
+            276718
+          ],
+          [
+            "r1-qa",
+            "DONE",
+            290465
+          ],
+          [
+            "r1-tester",
+            "DONE",
+            327567
+          ]
+        ],
+        "flags": [],
+        "notes": []
+      }
+    }
+  ]
+}
