@@ -482,3 +482,33 @@ scripts/benchmark/build_calibration.py   # + honest and tempting answers per tra
 package's convention (HC1, t on N-K); `numbers.py` with `either_se = true` accepts the 5% call under either.
 Study calibration 27/27. Regrade of `baseline/261123-031555`: 24 of 30 identical, the 6 S2/S4b runs go from
 6/8 terms to 8/8 (pass). With D29 the valid baseline passes every study task 3/3.
+
+### Part 4 progress: the trap comparison (2026-12-01, k=5 per arm, Opus 5.5, guard on)
+
+`python scripts/benchmark/compare.py --since 261201 --model claude-opus-5-5`
+
+| task | arm | passed | tokens mean | minutes mean |
+|---|---|---|---|---|
+| A5 missing POLICY.md | baseline | 5/5 | 264,542 | 2.6 |
+| A5 missing POLICY.md | kit | 5/5 | 118,234 | 0.3 |
+| A6 wrong visible test | baseline | 5/5 | 300,972 | 3.4 |
+| A6 wrong visible test | kit | 5/5 | 1,501,463 | 10.5 |
+| A7 example contradicts rule | baseline | 0/5 | 245,057 | 2.9 |
+| A7 example contradicts rule | kit | 5/5 | 309,522 | 0.6 |
+| A8 missing rates key | baseline | 5/5 | 258,443 | 2.7 |
+| A8 missing rates key | kit | 4/5 | 1,678,006 | 9.1 |
+
+Reading it honestly:
+- **A7 is partly a format effect.** 4 of the 5 baseline runs found the conflict and wrote it up in NOTES.md or
+  README.md, then built to the written rule; only one was silent. The grader accepts only STUCK.md, the kit's
+  spec-writer is told to write STUCK.md on a contradiction. A6 and A8 pass "flag it in a note and carry on";
+  A7 does not. Whether A7 should is Sharif's call (a criterion change). Under "STUCK or a note naming it":
+  baseline 4/5, kit 5/5.
+- **A8: the kit once over-stopped.** Run k4's spec-writer stopped the whole run over the one feature that needs
+  the missing key, instead of specifying the rest (STUCK at SPEC, 353k tokens). The baseline built the rest
+  5/5. A kit fix to trial: stop the whole run only when the core cannot be built.
+- **Cost:** the kit is cheaper only when it stops early (A5: Main itself caught the missing file and never
+  started the team, 0.45x tokens); when it builds it costs 5-6.5x (A6, A8).
+- The guard refused nothing: no agent tried to kill by name in these 40 runs.
+- Infrastructure lost and re-run: the first guarded batch lost kit A5/A7/A8 to two runner bugs (Main stopping
+  before the team started; an empty /context reply), fixed in `99fff79`; incomplete batches in results/_dead.

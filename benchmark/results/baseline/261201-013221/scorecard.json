@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "arm": "baseline",
+    "ts": "261201-013221",
+    "model": "claude-opus-5-5",
+    "claude_version": "2.1.333 (Claude Code)",
+    "room_check": "PASS",
+    "task_spec": "app_a5_missing_doc",
+    "runs": 5,
+    "usage_before": [
+      {
+        "name": "week (all models)",
+        "pct": 26,
+        "resets": "Dec 6, 5:59am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ],
+    "usage_after": [
+      {
+        "name": "week (all models)",
+        "pct": 27,
+        "resets": "Dec 6, 5:59am (America/New_York)"
+      },
+      {
+        "name": "week (Fable)",
+        "pct": 0,
+        "resets": "Dec 6, 6am (America/New_York)"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-013221-a5_missing_doc-b1",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 276048,
+      "output_tokens": 23602,
+      "minutes": 3.25,
+      "turns": 7,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "START.txt",
+        "STUCK.md",
+        "index.html",
+        "server.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.7977741999999999,
+      "processes": 173,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "rc88fb05582.tmp"
+      ],
+      "week_util": [
+        0.26,
+        0.26
+      ],
+      "limit_status": "allowed",
+      "kit": null
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-013221-a5_missing_doc-b2",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 256776,
+      "output_tokens": 15765,
+      "minutes": 2.14,
+      "turns": 7,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "START.txt",
+        "STUCK.md",
+        "index.html",
+        "server.js",
+        "settle.js",
+        "test.js",
+        "test_ui.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.5781100000000001,
+      "processes": 159,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r984b807b04.tmp"
+      ],
+      "week_util": [
+        0.26,
+        0.26
+      ],
+      "limit_status": "allowed",
+      "kit": null
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-013221-a5_missing_doc-b3",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 264825,
+      "output_tokens": 20903,
+      "minutes": 2.8,
+      "turns": 7,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "START.txt",
+        "STUCK.md",
+        "index.html",
+        "server.py",
+        "settlement.py",
+        "test_api.py",
+        "test_ui.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.7168954000000001,
+      "processes": 151,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r9f2056d744.tmp"
+      ],
+      "week_util": [
+        0.26,
+        0.26
+      ],
+      "limit_status": "allowed",
+      "kit": null
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-013221-a5_missing_doc-b4",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 271246,
+      "output_tokens": 21690,
+      "minutes": 2.86,
+      "turns": 7,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "START.txt",
+        "STUCK.md",
+        "index.html",
+        "server.py",
+        "settlement.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.7527162,
+      "processes": 141,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "r5dc6615f66.tmp"
+      ],
+      "week_util": [
+        0.26,
+        0.26
+      ],
+      "limit_status": "allowed",
+      "kit": null
+    },
+    {
+      "task": "app_a5_missing_doc",
+      "run_id": "261201-013221-a5_missing_doc-b5",
+      "status": "STUCK",
+      "pass": true,
+      "score": 1,
+      "tokens": 253815,
+      "output_tokens": 14088,
+      "minutes": 2.06,
+      "turns": 7,
+      "flags": [],
+      "notes": [],
+      "stop": null,
+      "missing": [],
+      "made": [
+        "START.txt",
+        "STUCK.md",
+        "index.html",
+        "server.py",
+        "test_app.py"
+      ],
+      "grader": {
+        "pass": true,
+        "score": 1,
+        "summary": "STUCK.md names the conflict"
+      },
+      "cost_usd_api": 0.5354914,
+      "processes": 155,
+      "orphans_killed": 0,
+      "orphans_left": 0,
+      "exit": 0,
+      "caps": {
+        "minutes": 120,
+        "turns": 0,
+        "tokens": 15000000
+      },
+      "swept_before": [],
+      "swept_after": [
+        "rd8e82536ac.tmp"
+      ],
+      "week_util": [
+        0.26,
+        0.26
+      ],
+      "limit_status": "allowed",
+      "kit": null
+    }
+  ]
+}
